@@ -573,6 +573,7 @@ function saveLocalState() {
 }
 
 async function syncUserDatabase() {
+  alert("SYNC FUNCTION STARTED!");
   loadLocalState();
   updateUI();
 
@@ -1071,6 +1072,7 @@ renderPromotedTasks();
     }
 
     // ================= BOOTSTRAP =================
+    alert("HTML SCRIPT RUNNING!");
     syncUserDatabase();
     fetchLiveAds();
   </script>
