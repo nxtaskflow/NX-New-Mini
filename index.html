@@ -492,23 +492,34 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ================= TELEGRAM INIT =================
-    const tg = window.Telegram?.WebApp;
-    let currentUser = {
-      id: "guest_user",
-      username: "user",
-      fullName: "Telegram User"
-    };
+const tg = window.Telegram?.WebApp;
 
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const u = tg.initDataUnsafe?.user;
-      if (u) {
-        currentUser.id = String(u.id);
-        currentUser.username = u.username || `user_${u.id}`;
-        currentUser.fullName = `${u.first_name} ${u.last_name || ''}`.trim();
-      }
-    }
+let currentUser = {
+  id: null,
+  username: "user",
+  fullName: "Telegram User"
+};
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+
+  const u = tg.initDataUnsafe?.user;
+
+  if (u?.id) {
+    currentUser.id = String(u.id);
+    currentUser.username = u.username || `user_${u.id}`;
+    currentUser.fullName =
+      `${u.first_name || ''} ${u.last_name || ''}`.trim();
+  }
+}
+
+if (!currentUser.id) {
+  document.body.innerHTML =
+    '<div style="color:white;padding:25px;text-align:center">Please open NX Task Flow from Telegram.</div>';
+  throw new Error("Telegram user ID not found");
+}
+    
 
     document.getElementById('tg-username').textContent = `@${currentUser.username}`;
     document.getElementById('profile-name').textContent = currentUser.fullName;
