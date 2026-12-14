@@ -622,11 +622,15 @@ ready_ad_ids: [],
 claimed_ad_ids: []
           
       });
+if (insertError) {
+  alert("USER INSERT ERROR: " + JSON.stringify(insertError));
+  console.error("New user creation failed:", insertError);
+  return;
+}
 
-    if (insertError) {
-      console.error("New user creation failed:", insertError);
-      return;
-    }
+alert("NX USER CREATED SUCCESSFULLY!");
+    
+    
 
     saveLocalState();
     updateUI();
