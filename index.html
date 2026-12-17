@@ -359,6 +359,74 @@
       </div>
     </section>
 
+    <!-- ================= TAB 6: MARKET ================= -->
+    <section id="tab-market" class="tab-content space-y-4">
+
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+          NX ECOSYSTEM
+        </p>
+        <h2 class="text-xl font-extrabold text-white">
+          NX Token Market
+        </h2>
+        <p class="text-xs text-slate-400">
+          Official NXTION Token Information
+        </p>
+      </div>
+
+      <!-- Token Distribution Image -->
+      <div class="nx-card rounded-2xl overflow-hidden">
+        <img
+          src="market-allocation.png"
+          alt="NX Token Allocation"
+          class="w-full h-auto block"
+        />
+      </div>
+
+      <!-- Token Information -->
+      <div class="nx-card rounded-2xl p-4 space-y-4">
+
+        <h3 class="text-sm font-extrabold text-cyan-300">
+          TOKEN INFORMATION
+        </h3>
+
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <span class="text-xs text-slate-400">Token Name</span>
+          <strong class="text-sm text-white">NXTION</strong>
+        </div>
+
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <span class="text-xs text-slate-400">Symbol</span>
+          <strong class="text-sm text-cyan-300">NX</strong>
+        </div>
+
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <span class="text-xs text-slate-400">Blockchain</span>
+          <strong class="text-sm text-white">TON</strong>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs text-slate-400">Smart Contract</span>
+
+          <div class="bg-slate-950 border border-blue-500/20 rounded-xl p-3">
+            <p id="nx-contract-address"
+               class="text-xs text-cyan-300 font-mono-num break-all leading-relaxed">
+              UQDhKnSl9pL8wm2ahdXVhSZPzaw2t8jwBdnmk5Gmh2r_1Wgw
+            </p>
+          </div>
+
+          <button
+            onclick="copyNXContract()"
+            id="nx-copy-btn"
+            class="w-full py-3 rounded-xl btn-primary text-white text-sm font-bold">
+            📋 Click Here To Copy
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
   <!-- BOTTOM NAVIGATION -->
@@ -387,6 +455,22 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
       <span class="text-[10px] font-semibold">Profile</span>
     </button>
+    
+    <!-- MARKET TAB BUTTON -->
+    <button onclick="switchTab('market', this)"
+      class="nav-btn flex-1 py-2 rounded-xl flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition">
+
+      <svg class="w-5 h-5" fill="none"
+        stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>
+      </svg>
+
+      <span class="text-[10px] font-semibold">Market</span>
+    </button>
+
   </nav>
 
   <!-- ================= MODAL 1: PROMOTE LINK ================= -->
@@ -1010,6 +1094,44 @@ renderPromotedTasks();
         `).join('');
       }
       openModal('my-ads-modal');
+    }
+
+    // ================= NX CONTRACT COPY =================
+
+    async function copyNXContract() {
+      const address =
+        "UQDhKnSl9pL8wm2ahdXVhSZPzaw2t8jwBdnmk5Gmh2r_1Wgw";
+
+      const btn = document.getElementById('nx-copy-btn');
+
+      try {
+        await navigator.clipboard.writeText(address);
+
+        btn.textContent = "✓ Copied Successfully!";
+
+        setTimeout(() => {
+          btn.textContent = "📋 Click Here To Copy";
+        }, 2000);
+
+      } catch (error) {
+        const textarea = document.createElement('textarea');
+        textarea.value = address;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        const copied = document.execCommand('copy');
+        textarea.remove();
+
+        if (copied) {
+          btn.textContent = "✓ Copied Successfully!";
+        } else {
+          alert("Copy failed. Please copy manually.");
+        }
+
+        setTimeout(() => {
+          btn.textContent = "📋 Click Here To Copy";
+        }, 2000);
+      }
     }
 
     // ================= UI HELPERS =================
