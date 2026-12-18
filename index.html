@@ -1223,7 +1223,7 @@ setInterval(updatePresaleCountdown, 1000);
     // ================= UI HELPERS =================
     function updateUI() {
       document.getElementById('main-balance').textContent = state.balance.toFixed(4);
-      document.getElementById('est-value').textContent = `≈ $${(state.balance * 0.02).toFixed(2)} est. reward value`;
+      document.getElementById('est-value').textContent = `≈ $${(state.balance * 0.002).toFixed(2)} est. reward value`;
       document.getElementById('stat-tasks').textContent = state.tasksDone;
       document.getElementById('modal-bal-status').textContent = `${state.balance.toFixed(2)} NX`;
 
