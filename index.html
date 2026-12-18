@@ -373,7 +373,44 @@
           Official NXTION Token Information
         </p>
       </div>
+<!-- PRESALE COUNTDOWN -->
+<div class="nx-hero rounded-2xl p-4 space-y-3">
+  <div class="text-center">
+    <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+      NXTION OFFICIAL PRESALE
+    </span>
+    <h3 class="text-lg font-extrabold text-white mt-1">
+      Presale Starts Soon
+    </h3>
+    <p class="text-xs text-slate-400">31 January 2027 • 00:00 UTC</p>
+  </div>
 
+  <div class="grid grid-cols-4 gap-2 text-center">
+    <div class="bg-slate-950/80 rounded-xl p-2">
+      <p id="presale-days" class="font-mono-num text-xl font-extrabold text-cyan-300">00</p>
+      <p class="text-[10px] text-slate-400">Days</p>
+    </div>
+    <div class="bg-slate-950/80 rounded-xl p-2">
+      <p id="presale-hours" class="font-mono-num text-xl font-extrabold text-cyan-300">00</p>
+      <p class="text-[10px] text-slate-400">Hours</p>
+    </div>
+    <div class="bg-slate-950/80 rounded-xl p-2">
+      <p id="presale-minutes" class="font-mono-num text-xl font-extrabold text-cyan-300">00</p>
+      <p class="text-[10px] text-slate-400">Minutes</p>
+    </div>
+    <div class="bg-slate-950/80 rounded-xl p-2">
+      <p id="presale-seconds" class="font-mono-num text-xl font-extrabold text-cyan-300">00</p>
+      <p class="text-[10px] text-slate-400">Seconds</p>
+    </div>
+  </div>
+
+  <p id="presale-status" class="text-center text-xs font-bold text-cyan-300">
+    Waiting for presale...
+  </p>
+  <p class="text-center text-[10px] text-slate-500">
+    Countdown timezone: UTC
+  </p>
+</div>
       <!-- Token Distribution Image -->
       <div class="nx-card rounded-2xl overflow-hidden">
         <img
@@ -422,7 +459,14 @@
             📋 Click Here To Copy
           </button>
         </div>
-
+<a
+  href="https://dyor.io/token-check?address=EQDhKnSl9pL8wm2ahdXVhSZPzaw2t8jwBdnmk5Gmh2r_1TX1"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="w-full py-3 rounded-xl bg-slate-900 border border-cyan-400/30 text-cyan-300 text-sm font-bold flex items-center justify-center gap-2"
+>
+  🛡️ Check NXTION on DYOR.io ↗
+</a>
       </div>
 
     </section>
@@ -1095,7 +1139,49 @@ renderPromotedTasks();
       }
       openModal('my-ads-modal');
     }
+// ================= NX PRESALE COUNTDOWN (UTC) =================
 
+const PRESALE_START_UTC = Date.UTC(2027, 0, 31, 0, 0, 0);
+
+function updatePresaleCountdown() {
+  const now = Date.now();
+  const remaining = PRESALE_START_UTC - now;
+
+  const status = document.getElementById('presale-status');
+
+  if (remaining <= 0) {
+    document.getElementById('presale-days').textContent = "00";
+    document.getElementById('presale-hours').textContent = "00";
+    document.getElementById('presale-minutes').textContent = "00";
+    document.getElementById('presale-seconds').textContent = "00";
+
+    status.textContent = "Presale Start Time Reached!";
+    status.className = "text-center text-xs font-bold text-emerald-400";
+    return;
+  }
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById('presale-days').textContent =
+    String(days).padStart(2, '0');
+
+  document.getElementById('presale-hours').textContent =
+    String(hours).padStart(2, '0');
+
+  document.getElementById('presale-minutes').textContent =
+    String(minutes).padStart(2, '0');
+
+  document.getElementById('presale-seconds').textContent =
+    String(seconds).padStart(2, '0');
+
+  status.textContent = "Presale Countdown Running";
+}
+
+updatePresaleCountdown();
+setInterval(updatePresaleCountdown, 1000);
     // ================= NX CONTRACT COPY =================
 
     async function copyNXContract() {
