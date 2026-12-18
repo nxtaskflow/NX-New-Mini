@@ -175,7 +175,7 @@
         </div>
         <div class="pt-1">
           <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-400">Complete 5 Tasks or Hold $NX in your ton wallet to unlock Silver</span>
+            <span class="text-slate-400">Complete 100Tasks or Hold $NX in your ton wallet to unlock Silver</span>
             <span id="level-progress-text" class="font-mono-num font-bold text-blue-300">0 / 5</span>
           </div>
           <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -849,7 +849,7 @@ claimed_ad_ids: state.claimedAdIds
       document.getElementById('mining-percent').textContent = `${Math.floor(pct)}%`;
       document.getElementById('mining-timer').textContent = `Remaining: ${String(hrs).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
 
-      status.textContent = remaining === 0 ? "Session Complete • Ready to Claim" : "Running • Earning 1.00 NX/h";
+      status.textContent = remaining === 0 ? "Session Complete • Ready to Claim" : "Running • Earning 6.00 NX/h";
       status.className = "text-[11px] text-emerald-400 font-semibold";
       dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
       btn.innerHTML = `<span>⚡ Claim ${mined.toFixed(4)} NX</span>`;
